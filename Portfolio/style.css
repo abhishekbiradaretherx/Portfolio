@@ -1,0 +1,90 @@
+/* ---------- Variables (CSS custom properties) ---------- */
+:root {
+    --bg: #000;
+    --text: #82D2D5;
+    --accent: #ccaf5e;
+    --card: #111;
+}
+
+/* ---------- Reset ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+h1, h2, h3 { color: var(--accent); margin: 12px 0; }
+p, li { margin: 8px 0; }
+ul { list-style-position: inside; }
+section { text-align: center; padding: 40px 20px; max-width: 900px; margin: auto; }
+a { text-decoration: none; color: var(--text); }
+
+/* ---------- Navigation (Flexbox) ---------- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px 30px;
+    border-bottom: 1px solid var(--accent);
+}
+.nav-buttons { list-style: none; display: flex; gap: 10px; flex-wrap: wrap; }
+.logo { margin: 0; }
+
+/* ---------- Buttons: hover + transition + transform ---------- */
+.btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn:hover, .btn.active {
+    background: var(--text);
+    color: #000;
+    transform: translateY(-3px);
+}
+
+/* ---------- Cards (Flexbox) ---------- */
+.cards { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin: 20px 0; }
+.card {
+    background: var(--card);
+    border: 1px solid var(--text);
+    border-radius: 10px;
+    padding: 15px 25px;
+    box-shadow: 0 4px 10px rgba(130, 210, 213, 0.2);
+    transition: transform 0.3s;
+}
+.card:hover { transform: scale(1.05); }
+.project { margin: 20px 0; text-align: left; }
+
+/* ---------- Form ---------- */
+form { display: flex; flex-direction: column; gap: 8px; text-align: left; max-width: 450px; margin: auto; }
+input, textarea {
+    padding: 8px;
+    background: #111;
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 18px;
+}
+.form-msg { text-align: center; }
+.error { color: #ff6b6b; }
+.success { color: #6bff95; }
+
+footer { text-align: center; padding: 20px; border-top: 1px solid var(--accent); }
+
+/* ---------- Responsive (Media Query) ---------- */
+@media (max-width: 600px) {
+    nav { flex-direction: column; gap: 10px; }
+    body { font-size: 18px; }
+}
